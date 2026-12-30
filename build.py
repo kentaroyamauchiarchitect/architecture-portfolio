@@ -51,13 +51,14 @@ def translate(data, field):
 
 def project_row(data):
     return (
-        '<details><summary>'
-        f'<span>{data["year"]}</span>'
-        f'<b>{translate(data, "title")}</b>'
-        f'<span>{translate(data, "location")}</span>'
-        f'<span>{translate(data, "category")}</span>'
-        '</summary>'
-        f'<p>{translate(data, "description")}</p></details>'
+        '<article class="project">'
+        f'<p class="project-year">{data["year"]}</p>'
+        '<div class="project-text">'
+        f'<h3>{translate(data, "title")}</h3>'
+        f'<p class="project-meta"><span>{translate(data, "location")}</span>'
+        f'<span>{translate(data, "category")}</span></p>'
+        f'<p class="project-description">{translate(data, "description")}</p>'
+        '</div></article>'
     )
 
 
@@ -69,8 +70,8 @@ def office_rows(office):
         ("services", "業務内容", "Services"),
     )
     return "\n".join(
-        f'<div class="info"><span>{bilingual(ja, en)}</span>'
-        f'<div>{translate(office, field)}</div></div>'
+        f'<div class="info"><dt>{bilingual(ja, en)}</dt>'
+        f'<dd>{translate(office, field)}</dd></div>'
         for field, ja, en in fields
     )
 
@@ -114,22 +115,19 @@ def build():
         "Mockup | Office and project information is illustrative.",
     ) if demo else ""
     template = Template((SITE / "index.template.html").read_text(encoding="utf-8"))
+    office_name_en = office.get("office_name_en", "").strip()
     page = template.substitute(
         title=escape(office["office_name"]),
         description=escape(" ".join(office["intro"].split())),
         robots='<meta name="robots" content="noindex">' if demo else "",
         demo_notice=f'<p class="demo">{notice}</p>' if demo else "",
-        office_name=bilingual(office["office_name"], office.get("office_name_en") or office["office_name"]),
-        role=bilingual("建築家", "Architect"),
-        name=translate(office, "name"),
-        alternate_name=bilingual(
-            office.get("name_en", ""), office["name"],
-        ) if office.get("name_en") else "",
+        office_name=bilingual(office["office_name"], office_name_en or office["office_name"]),
+        alternate_office_name=(
+            bilingual(office_name_en, office["office_name"]) if office_name_en else ""
+        ),
         intro=translate(office, "intro"),
         works_heading=bilingual("設計実績", "Works"),
-        works_subheading=bilingual("Works", "設計実績"),
         office_heading=bilingual("事務所概要", "Office"),
-        office_subheading=bilingual("Office", "事務所概要"),
         top_label=bilingual("ページ上部へ", "Back to top"),
         works=works,
         office=office_rows(office),
