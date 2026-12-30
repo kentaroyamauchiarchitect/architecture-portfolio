@@ -32,6 +32,8 @@ description = "木造2階建ての住宅。基本設計・実施設計・工事�
 
 `content/office.toml` の氏名・事務所名・所在地・事業内容を更新し、`demo = false` にします。モックアップの案内が消え、`sample = true` の実績がサイトの生成対象から外れます。新規の実績に `sample` の指定は不要です。
 
+メールを掲載する場合は、`content/office.toml` の `email_display` に置き換え済みの表記を入力します。区切りのアットマークは `※`、ドメイン内のドットは `◇` で表します。例えば `name ※ example ◇ com` と入力します。
+
 ## 手元で確認する
 
 Python 3.11 以上で `python3 build.py` を実行し、`dist/index.html` をブラウザーで開きます。

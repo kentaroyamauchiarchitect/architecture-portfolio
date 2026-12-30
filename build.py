@@ -77,18 +77,32 @@ def office_rows(office):
         ("address", "所在地", "Location"),
         ("services", "事業内容", "Services"),
     )
-    return "\n".join(
+    rows = [
         f'<div class="info info-{field}"><dt>{bilingual(ja, en)}</dt>'
         f'<dd>{translate(office, field)}</dd></div>'
         for field, ja, en in fields
-    )
+    ]
+    email = office.get("email_display", "").strip()
+    if email:
+        if "@" in email or email.count("※") != 1 or "◇" not in email:
+            raise ValueError("office.toml: email_display では @ を ※ に、ドメイン内のドットを ◇ に置き換えてください")
+        hint = bilingual(
+            "空白を外し、※を半角の @、◇を半角の . に置き換えてください。",
+            "Remove the spaces and replace ※ with @ and ◇ with a period.",
+        )
+        rows.append(
+            '<div class="info info-email">'
+            f'<dt>{bilingual("メール", "Email")}</dt>'
+            f'<dd>{escape(email)}<br><small>{hint}</small></dd></div>'
+        )
+    return "\n".join(rows)
 
 
 def build():
     office = read_content(
         CONTENT / "office.toml",
         ("office_name", "name", "address", "services"),
-        optional=("intro",),
+        optional=("intro", "email_display"),
         flags=("demo",),
     )
     if "demo" not in office:
