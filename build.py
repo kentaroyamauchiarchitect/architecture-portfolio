@@ -75,7 +75,7 @@ def office_rows(office):
         ("office_name", "名称", "Name"),
         ("name", "代表", "Principal"),
         ("address", "所在地", "Location"),
-        ("services", "業務内容", "Services"),
+        ("services", "事業内容", "Services"),
     )
     return "\n".join(
         f'<div class="info info-{field}"><dt>{bilingual(ja, en)}</dt>'
@@ -87,7 +87,8 @@ def office_rows(office):
 def build():
     office = read_content(
         CONTENT / "office.toml",
-        ("office_name", "name", "intro", "address", "services"),
+        ("office_name", "name", "address", "services"),
+        optional=("intro",),
         flags=("demo",),
     )
     if "demo" not in office:
@@ -119,8 +120,6 @@ def build():
                     raise ValueError
             except ValueError:
                 raise ValueError(f"{path.name}: url に https:// から始まる公開ページのURLを入力してください") from None
-        elif not project.get("description", "").strip():
-            raise ValueError(f"{path.name}: description または url を入力してください")
         if demo or not project.get("sample", False):
             projects.append(project)
 
@@ -135,19 +134,19 @@ def build():
     ) if demo else ""
     template = Template((SITE / "index.template.html").read_text(encoding="utf-8"))
     office_name_en = office.get("office_name_en", "").strip()
+    intro = office.get("intro", "").strip()
     page = template.substitute(
         title=escape(office["office_name"]),
-        description=escape(" ".join(office["intro"].split())),
+        description=escape(" ".join((intro or office["services"]).split())),
         robots='<meta name="robots" content="noindex">' if demo else "",
         demo_notice=f'<p class="demo">{notice}</p>' if demo else "",
         office_name=bilingual(office["office_name"], office_name_en or office["office_name"]),
         alternate_office_name=(
             bilingual(office_name_en, office["office_name"]) if office_name_en else ""
         ),
-        intro=translate(office, "intro"),
+        intro_block=f'<p class="intro">{translate(office, "intro")}</p>' if intro else "",
         works_heading=bilingual("設計実績", "Works"),
         office_heading=bilingual("事務所概要", "Office"),
-        top_label=bilingual("ページ上部へ", "Back to top"),
         works=works,
         office=office_rows(office),
     )
