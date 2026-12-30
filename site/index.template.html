@@ -6,47 +6,39 @@
   <meta name="description" content="${description}">
   ${robots}
   <title>${title}</title>
-  <link rel="stylesheet" href="./style.css?v=08fd24e1e515">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300&amp;display=swap">
+  <link rel="stylesheet" href="./style.css?v=quiet-1">
   <script defer src="./language.js"></script>
 </head>
-<body>
-  ${demo_notice}
-  <header id="top">
-    <a class="logo" href="#top">
-      <svg viewBox="0 0 42 40" aria-hidden="true">
-        <path fill="#292a28" d="M1 12 20 1v26L1 38zm23-11 17 10v27L24 28z"/>
-        <path stroke="#efefed" stroke-width="2" d="M7 9v26m6-30v26"/>
-      </svg>
-      <span id="office-name">${office_name}</span>
-    </a>
-    <nav>
-      <a href="#works">${works_heading}</a>
-      <a href="#office">${office_heading}</a>
-      <button class="lang" type="button" aria-label="Switch to English" hidden>
-        <span class="jp">JP</span><i aria-hidden="true">/</i><span class="en">EN</span>
-      </button>
-    </nav>
+<body id="top">
+  <header class="site-header">
+    ${demo_notice}
+    <button class="lang" type="button" aria-label="Switch to English" hidden>
+      <span class="jp">JP</span><span class="language-separator" aria-hidden="true">/</span><span class="en">EN</span>
+    </button>
   </header>
   <main>
     <div class="hero">
-      <div>
-        <p class="role">${role}</p>
-        <h1>${name}</h1>
-        <p class="roman">${alternate_name}</p>
-      </div>
+      <h1 id="office-name">${office_name}</h1>
+      <p class="office-name-translation">${alternate_office_name}</p>
       <p class="intro">${intro}</p>
+      <nav class="section-links" aria-label="Sections">
+        <a href="#works">${works_heading}</a>
+        <a href="#office">${office_heading}</a>
+      </nav>
     </div>
-    <section id="works">
-      <h2>${works_heading}<small>${works_subheading}</small></h2>
-      <div>${works}</div>
+    <section id="works" class="sheet" aria-labelledby="works-heading">
+      <h2 id="works-heading">${works_heading}</h2>
+      <div class="projects">${works}</div>
     </section>
-    <section id="office">
-      <h2>${office_heading}<small>${office_subheading}</small></h2>
-      <div>${office}</div>
+    <section id="office" class="sheet" aria-labelledby="office-heading">
+      <h2 id="office-heading">${office_heading}</h2>
+      <dl class="office-info">${office}</dl>
     </section>
   </main>
-  <footer>
-    <span>© ${office_name}</span>
+  <footer class="site-footer">
     <a href="#top">${top_label}</a>
   </footer>
 </body>
