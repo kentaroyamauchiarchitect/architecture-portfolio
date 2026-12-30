@@ -80,17 +80,12 @@ nav a:hover,button:hover {
   text-underline-offset:5px;
 }
 
-main>div {
-  display:grid;
-  grid-template-columns:44% 56%;
-  align-items:center;
-  min-height:clamp(480px,41vw,630px);
-  padding:24px 0 48px;
-}
-
-#drawing {
-  width:100%;
-  display:block;
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  padding-block: clamp(72px, 8vw, 120px);
 }
 
 h1,h2,p {
@@ -115,7 +110,7 @@ h1 {
 }
 
 .intro {
-  margin-top:40px;
+  max-width: 32em;
   line-height:2;
   letter-spacing:.06em;
 }
@@ -225,9 +220,6 @@ footer {
     font-size:1rem;
     letter-spacing:0;
   }
-  main>div {
-    grid-template-columns:46% 54%;
-  }
 }
 
 @media(max-width:700px) {
@@ -258,9 +250,10 @@ footer {
     margin-right:auto;
     margin-left:8px;
   }
-  main>div {
-    display:block;
-    padding:44px 0 24px;
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 48px;
   }
   h1 {
     font-size:clamp(2.5rem,12vw,3.5rem);
@@ -268,13 +261,6 @@ footer {
   }
   .role,.roman {
     font-size:.875rem;
-  }
-  .intro {
-    margin-top:24px;
-  }
-  #drawing {
-    margin:20px auto 0;
-    max-width:440px;
   }
   section {
     display:block;

@@ -7,7 +7,6 @@
   ${robots}
   <title>${title}</title>
   <link rel="stylesheet" href="./style.css">
-  <script defer src="./drawing.js"></script>
   <script defer src="./language.js"></script>
 </head>
 <body>
@@ -29,15 +28,13 @@
     </nav>
   </header>
   <main>
-    <div>
+    <div class="hero">
       <div>
         <p class="role">${role}</p>
         <h1>${name}</h1>
         <p class="roman">${alternate_name}</p>
-        <p class="intro">${intro}</p>
       </div>
-      <svg id="drawing" viewBox="0 0 620 455" aria-hidden="true"
-           stroke="#3c3e3a" stroke-width=".85" stroke-linejoin="round"></svg>
+      <p class="intro">${intro}</p>
     </div>
     <section id="works">
       <h2>${works_heading}<small>${works_subheading}</small></h2>
