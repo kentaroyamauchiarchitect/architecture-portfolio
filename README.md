@@ -26,11 +26,11 @@ description = "木造2階建ての住宅。基本設計・実施設計・工事�
 
 年の新しい順に表示されます。英語文を掲載する場合は `title_en`、`location_en`、`category_en`、`description_en` を追加します。省略した欄は英語表示でも日本語になります。複数行の説明は三重引用符 `"""` で囲めます。形式に誤りがある場合は **Actions** のビルドログに対象ファイルと項目が表示されます。
 
-案件名に外部ページへのリンクを付けるには、実績ファイルに `url = "https://example.com/project"` を追加します。説明がリンク先で完結する場合は、`description` と `description_en` を省略できます。
+案件名に外部ページへのリンクを付けるには、実績ファイルに `url = "https://example.com/project"` を追加します。説明文を掲載しない場合は、`description` と `description_en` を省略できます。
 
 ## 事務所情報を更新する
 
-`content/office.toml` の氏名・事務所名・所在地・紹介文・業務内容を更新し、`demo = false` にします。モックアップの案内が消え、`sample = true` の実績がサイトの生成対象から外れます。新規の実績に `sample` の指定は不要です。
+`content/office.toml` の氏名・事務所名・所在地・事業内容を更新し、`demo = false` にします。モックアップの案内が消え、`sample = true` の実績がサイトの生成対象から外れます。新規の実績に `sample` の指定は不要です。
 
 ## 手元で確認する
 
