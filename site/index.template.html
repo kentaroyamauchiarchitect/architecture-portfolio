@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="${description}">
+  ${robots}
+  <title>${title}</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./drawing.js"></script>
+  <script defer src="./language.js"></script>
+</head>
+<body>
+  ${demo_notice}
+  <header id="top">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 42 40" aria-hidden="true">
+        <path fill="#292a28" d="M1 12 20 1v26L1 38zm23-11 17 10v27L24 28z"/>
+        <path stroke="#efefed" stroke-width="2" d="M7 9v26m6-30v26"/>
+      </svg>
+      <span id="office-name">${office_name}</span>
+    </a>
+    <nav>
+      <a href="#works">${works_heading}</a>
+      <a href="#office">${office_heading}</a>
+      <button class="lang" type="button" aria-label="Switch to English" hidden>
+        <span class="jp">JP</span><i aria-hidden="true">/</i><span class="en">EN</span>
+      </button>
+    </nav>
+  </header>
+  <main>
+    <div>
+      <div>
+        <p class="role">${role}</p>
+        <h1>${name}</h1>
+        <p class="roman">${alternate_name}</p>
+        <p class="intro">${intro}</p>
+      </div>
+      <svg id="drawing" viewBox="0 0 620 455" aria-hidden="true"
+           stroke="#3c3e3a" stroke-width=".85" stroke-linejoin="round"></svg>
+    </div>
+    <section id="works">
+      <h2>${works_heading}<small>${works_subheading}</small></h2>
+      <div>${works}</div>
+    </section>
+    <section id="office">
+      <h2>${office_heading}<small>${office_subheading}</small></h2>
+      <div>${office}</div>
+    </section>
+  </main>
+  <footer>
+    <span>© ${office_name}</span>
+    <a href="#top">${top_label}</a>
+  </footer>
+</body>
+</html>
