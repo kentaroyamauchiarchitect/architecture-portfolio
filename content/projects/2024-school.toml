@@ -1,0 +1,10 @@
+year = 2024
+title = "県立高校 校舎改修"
+location = "埼玉県"
+category = "改修"
+description = "鉄筋コンクリート造の校舎。普通教室と廊下の内装改修を担当。"
+title_en = "High school renovation"
+location_en = "Saitama"
+category_en = "Renovation"
+description_en = "Interior renovation of classrooms and corridors in a reinforced concrete school building."
+sample = true

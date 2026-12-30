@@ -1,0 +1,10 @@
+year = 2023
+title = "鎌倉の平屋"
+location = "神奈川県"
+category = "新築"
+description = "木造平屋の住宅。庭に面した深い軒の下に、居間とつながる縁側を設けた。"
+title_en = "Single-story house in Kamakura"
+location_en = "Kanagawa"
+category_en = "New build"
+description_en = "A single-story timber house with a sheltered veranda between the garden and living room."
+sample = true

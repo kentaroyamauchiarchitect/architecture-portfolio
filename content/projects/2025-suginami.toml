@@ -1,0 +1,10 @@
+year = 2025
+title = "杉並の家"
+location = "東京都"
+category = "新築"
+description = "木造2階建ての住宅。中庭を囲むように居室を配置し、各室に自然光を取り入れた。"
+title_en = "House in Suginami"
+location_en = "Tokyo"
+category_en = "New build"
+description_en = "A two-story timber home with rooms arranged around a courtyard for daylight."
+sample = true
