@@ -216,6 +216,10 @@ html[lang="en"] .translation[lang="ja"] {
   align-items: baseline;
 }
 
+.info-services dd {
+  white-space: nowrap;
+}
+
 .site-footer {
   padding-block: calc(var(--space) * 3) calc(var(--space) * 5);
   border-top: 1px solid var(--rule);
@@ -241,5 +245,20 @@ html[lang="en"] .translation[lang="ja"] {
 
   .info {
     grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+
+  .info-services {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  html[lang="en"] .info-services dd {
+    font-size: clamp(.875rem, 3.5vw, 1rem);
+  }
+}
+
+@media (max-width: 319px) {
+  .info-services dd {
+    white-space: normal;
   }
 }

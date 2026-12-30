@@ -1,14 +1,11 @@
-# 前回のモックアップ用の仮情報。実名と公開用の住所に差し替えてから false に変更します。
-demo = true
-office_name = "森川直人建築設計事務所"
-office_name_en = "Naoto Morikawa Architects"
-name = "森川 直人"
-name_en = "Naoto Morikawa"
-intro = """
-東京を拠点に、住宅や教育施設の
-設計と工事監理を手がけています。"""
-intro_en = "Based in Tokyo, I design and supervise the construction and renovation of homes and schools."
-address = "東京都新宿区〇〇 〇丁目〇番〇号"
-address_en = "Shinjuku, Tokyo, Japan"
+demo = false
+office_name = "山内健太郎建築設計"
+office_name_en = "Kentaro Yamauchi Architectural Design"
+name = "山内健太郎"
+name_en = "Kentaro Yamauchi"
+intro = "東京を拠点に、建築設計と工事監理を行っています。"
+intro_en = "Based in Tokyo, I provide architectural design and construction supervision."
+address = "東京都新宿区大久保二丁目九番十二号"
+address_en = "2-9-12 Okubo, Shinjuku-ku, Tokyo, Japan"
 services = "建築設計・工事監理（新築・改修）"
-services_en = "Architectural design and construction supervision"
+services_en = "Design & supervision (new / renovation)"

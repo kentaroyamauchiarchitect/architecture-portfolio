@@ -2,13 +2,8 @@ year = 2026
 title = "徳島の家"
 location = "徳島県"
 category = "改修"
-description = "木造2階建ての住宅。既存の柱と梁を残し、台所と居間をひと続きの空間に改修。"
-
-# 英語欄を省くと、英語表示でも該当欄は日本語になります。
+description = "コンクリート2階建民家の改修"
 title_en = "House in Tokushima"
 location_en = "Tokushima"
 category_en = "Renovation"
-description_en = "Renovation of a two-story timber home, connecting the kitchen and living room while retaining the existing posts and beams."
-
-# true の実績は、事務所設定の demo = false にするとサイトから外れます。
-sample = true
+description_en = "Renovation of a two-story concrete house"

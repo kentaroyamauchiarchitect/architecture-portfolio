@@ -4,6 +4,7 @@ from html import escape
 from pathlib import Path
 from shutil import copyfile
 from string import Template
+from urllib.parse import urlsplit
 import tomllib
 
 ROOT = Path(__file__).resolve().parent
@@ -12,21 +13,22 @@ SITE = ROOT / "site"
 OUTPUT = ROOT / "dist"
 
 
-def read_content(path, required, flags=(), extra=()):
+def read_content(path, required, optional=(), flags=(), extra=()):
     try:
         with path.open("rb") as file:
             data = tomllib.load(file)
     except tomllib.TOMLDecodeError as error:
         raise ValueError(f"{path.name}: {error}") from error
 
-    translations = {f"{field}_en" for field in required}
-    unknown = data.keys() - set(required) - translations - set(flags) - set(extra)
+    translations = {f"{field}_en" for field in (*required, *optional)}
+    permitted = set(required) | set(optional) | translations | set(flags) | set(extra)
+    unknown = data.keys() - permitted
     if unknown:
         raise ValueError(f"{path.name}: 不明な項目 {', '.join(sorted(unknown))}")
     for field in required:
         if not isinstance(data.get(field), str) or not data[field].strip():
             raise ValueError(f"{path.name}: {field} に文字を入力してください")
-    for field in translations & data.keys():
+    for field in (translations | set(optional)) & data.keys():
         if not isinstance(data[field], str):
             raise ValueError(f"{path.name}: {field} に文字を入力してください")
     for field in flags:
@@ -50,14 +52,20 @@ def translate(data, field):
 
 
 def project_row(data):
+    title = translate(data, "title")
+    if "url" in data:
+        title = f'<a href="{escape(data["url"], quote=True)}">{title}</a>'
+    description = ""
+    if data.get("description", "").strip():
+        description = f'<p class="project-description">{translate(data, "description")}</p>'
     return (
         '<article class="project">'
         f'<p class="project-year">{data["year"]}</p>'
         '<div class="project-text">'
-        f'<h3>{translate(data, "title")}</h3>'
+        f'<h3>{title}</h3>'
         f'<p class="project-meta"><span>{translate(data, "location")}</span>'
         f'<span>{translate(data, "category")}</span></p>'
-        f'<p class="project-description">{translate(data, "description")}</p>'
+        f"{description}"
         '</div></article>'
     )
 
@@ -70,7 +78,7 @@ def office_rows(office):
         ("services", "業務内容", "Services"),
     )
     return "\n".join(
-        f'<div class="info"><dt>{bilingual(ja, en)}</dt>'
+        f'<div class="info info-{field}"><dt>{bilingual(ja, en)}</dt>'
         f'<dd>{translate(office, field)}</dd></div>'
         for field, ja, en in fields
     )
@@ -95,13 +103,24 @@ def build():
     projects = []
     for path in sorted((CONTENT / "projects").glob("*.toml")):
         project = read_content(
-            path, ("title", "location", "category", "description"),
+            path, ("title", "location", "category"),
+            optional=("description",),
             flags=("sample",),
-            extra=("year",),
+            extra=("year", "url"),
         )
         year = project.get("year")
         if type(year) is not int or not 1000 <= year <= 9999:
             raise ValueError(f"{path.name}: year は西暦4桁の数字を入力してください")
+        if "url" in project:
+            value = project["url"]
+            try:
+                url = urlsplit(value) if isinstance(value, str) else None
+                if not url or url.scheme != "https" or not url.hostname or url.username:
+                    raise ValueError
+            except ValueError:
+                raise ValueError(f"{path.name}: url に https:// から始まる公開ページのURLを入力してください") from None
+        elif not project.get("description", "").strip():
+            raise ValueError(f"{path.name}: description または url を入力してください")
         if demo or not project.get("sample", False):
             projects.append(project)
 
