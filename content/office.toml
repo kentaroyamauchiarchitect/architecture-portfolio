@@ -1,9 +1,10 @@
 demo = false
 office_name = "山内健太郎建築設計"
-office_name_en = "Kentaro Yamauchi Architectural Design"
+office_name_en = "yamauchi archi"
 name = "山内健太郎"
 name_en = "Kentaro Yamauchi"
 address = "東京都新宿区大久保二丁目九番十二号"
 address_en = "2-9-12 Okubo, Shinjuku-ku, Tokyo, Japan"
 services = "住宅および店舗リノベーションにおける内装デザインの企画・提案、インテリアコーディネート業務。内装材・家具・照明の選定アドバイスおよびイメージプランの作成"
 services_en = "Planning and proposing interior designs and coordinating interiors for residential and retail renovations. Advising on the selection of interior finishes, furniture, and lighting, and developing visual concept plans."
+email_display = "yamauchi.architects ※ gmail ◇ com"
