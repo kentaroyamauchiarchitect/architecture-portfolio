@@ -108,9 +108,30 @@ html[lang="en"] .lang .en {
   text-underline-offset: 4px;
 }
 
+/* Let both translations size one cell while only the selected language is visible. */
+.localized {
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  max-inline-size: 100%;
+}
+
+.localized > .translation {
+  grid-area: 1 / 1;
+  overflow-wrap: anywhere;
+}
+
 html[lang="ja"] .translation[lang="en"],
 html[lang="en"] .translation[lang="ja"] {
-  display: none;
+  visibility: hidden;
+}
+
+/* Keep the existing underline inside each translated link. */
+a .translation {
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline, currentColor);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
 }
 
 .hero {
@@ -131,7 +152,10 @@ html[lang="en"] .translation[lang="ja"] {
   letter-spacing: .035em;
 }
 
-html[lang="en"] .office-name-translation,
+html[lang="en"] .office-name-translation {
+  visibility: hidden;
+}
+
 .office-name-translation:empty {
   display: none;
 }
@@ -197,12 +221,13 @@ html[lang="en"] .office-name-translation,
 }
 
 .project h3 a {
+  --link-underline: #898986;
   color: inherit;
-  text-decoration-color: #898986;
+  text-decoration-color: var(--link-underline);
 }
 
 .project h3 a:hover {
-  text-decoration-color: currentColor;
+  --link-underline: currentColor;
 }
 
 .project-meta {
@@ -279,5 +304,11 @@ html[lang="en"] .office-name-translation,
   .info-email {
     grid-template-columns: minmax(0, 1fr);
     gap: calc(var(--space) / 2);
+  }
+}
+
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 1.625rem;
   }
 }
