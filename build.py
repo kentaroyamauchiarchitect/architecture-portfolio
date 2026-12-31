@@ -42,8 +42,10 @@ def bilingual(japanese, english):
     if not english:
         return f'<span lang="ja">{japanese}</span>'
     return (
+        '<span class="localized">'
         f'<span class="translation" lang="ja">{japanese}</span>'
         f'<span class="translation" lang="en">{escape(english)}</span>'
+        '</span>'
     )
 
 
