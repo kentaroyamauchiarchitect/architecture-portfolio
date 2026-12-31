@@ -166,7 +166,7 @@ def build():
     )
     OUTPUT.mkdir(exist_ok=True)
     (OUTPUT / "index.html").write_text(page, encoding="utf-8")
-    for filename in ("style.css", "language.js"):
+    for filename in ("style.css", "language.js", "favicon.png"):
         copyfile(SITE / filename, OUTPUT / filename)
     print(f"dist/index.html を生成しました（実績 {len(projects)} 件）")
 

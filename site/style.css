@@ -232,6 +232,15 @@ html[lang="en"] .office-name-translation,
   align-items: baseline;
 }
 
+.info-email dd {
+  font-size: .875rem;
+}
+
+.info-email small {
+  color: #727270;
+  font-size: .8125rem;
+}
+
 .site-footer {
   padding-block: calc(var(--space) * 3) calc(var(--space) * 5);
   border-top: 1px solid var(--rule);
